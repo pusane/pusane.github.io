@@ -179,6 +179,13 @@ main { display: block; }
 .portrait { position: relative; max-width: 300px; }
 .portrait img { width: 100%; aspect-ratio: 224 / 300; object-fit: cover; border-radius: var(--radius); filter: grayscale(.15) contrast(1.02); }
 .portrait figcaption { font: 400 12px/1.4 var(--mono); color: var(--muted); margin-top: 12px; }
+/* home portrait: occasional burst errors and LDPC clean-up (photo-fx.js) */
+.portrait canvas.fx { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; pointer-events: none; opacity: 0; transition: opacity .12s; }   /* same box and crop as the photo */
+.portrait canvas.fx.on { opacity: 1; }
+.portrait .fx-label { position: absolute; left: 10px; bottom: 10px; font: 500 11px/1.3 var(--mono); letter-spacing: .02em; color: #e9ecf1; background: rgba(12, 15, 19, .74); padding: 4px 8px; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.portrait .fx-label.on { opacity: 1; }
+.portrait .fx-label.err { color: #ff9a9e; }
+.portrait .fx-label.ok { color: #5fe0b0; }
 .dropcap::first-letter { font-family: var(--serif); float: left; font-size: 4.1em; line-height: .82; padding: .06em .1em 0 0; color: var(--accent); }
 
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); margin-top: 56px; }
