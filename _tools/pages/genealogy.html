@@ -15,10 +15,29 @@ Academic genealogy — Ali Emre Pusane|An interactive academic family tree from 
       <svg data-gen role="img" aria-label="Academic genealogy tree of Ali Emre Pusane"></svg>
     </div>
     <p class="muted mono mt-s" style="font-size:12px">Years are dissertation years. Source: <a href="https://www.mathgenealogy.org" rel="noopener">Mathematics Genealogy Project</a>. Portraits: Wikimedia Commons (public domain). On a narrow screen, scroll sideways.</p>
+    <div class="erdos reveal">
+      <h2>Erdős number</h2>
+      <ol class="erdos-path" aria-label="Co-authorship path from Ali Emre Pusane to Paul Erdős">
+        <li><b>3</b><span>Ali Emre Pusane</span></li>
+        <li><b>2</b><span>Daniel J. Costello, Jr.<small>doctoral advisor</small></span></li>
+        <li><b>1</b><span>Peter C. Fishburn</span></li>
+        <li><b>0</b><span>Paul Erdős</span></li>
+      </ol>
+      <p class="muted mono" style="font-size:12px">Shortest co-authorship path to Paul Erdős. The first link is <i>Implementation aspects of LDPC convolutional codes</i> (IEEE Transactions on Communications, 2008); the others come from the Erdős Number Project data. Source: <a href="https://www.underleaf.ai/tools/erdos-number?author=Al%C3%AD+Emre+Pusane&amp;number=3" rel="noopener">Underleaf Erdős number lookup</a>.</p>
+    </div>
   </div>
 </section>
 
 <style>
+  .erdos { margin-top: clamp(48px, 6vw, 72px); border-top: 1px solid var(--ink); padding-top: 24px; }
+  .erdos h2 { margin: 0; }
+  .erdos-path { list-style: none; padding: 0; margin: 22px 0 14px; display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: 14px; }
+  .erdos-path li { display: flex; align-items: flex-start; gap: 10px; font: 400 18px/1.3 var(--serif); }
+  .erdos-path li + li::before { content: ""; align-self: center; width: clamp(18px, 3vw, 40px); height: 2px; background: var(--muted); opacity: .6; margin: 0 14px 0 4px; }
+  .erdos-path b { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 500 12px/1 var(--mono); color: var(--paper); background: var(--ink-2); margin-top: -1px; }
+  .erdos-path li:first-child b { background: var(--accent); }
+  .erdos-path small { display: block; font: 400 12px/1.4 var(--sans); color: var(--muted); margin-top: 2px; }
+  @media (max-width: 640px) { .erdos-path { display: grid; gap: 12px; } .erdos-path li + li::before { display: none; } }
   .gen-bar:has(.gen-readout:empty) { display: none; }
   .gen-bar { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 16px 0; position: sticky; top: 64px; background: var(--paper); z-index: 5; }
   .gen-readout { font: 400 clamp(18px, 1.8vw, 22px)/1.35 var(--serif); margin: 0; max-width: 60ch; }
