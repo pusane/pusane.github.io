@@ -41,7 +41,7 @@ HEAD = '''<!doctype html>
 <meta property="og:url" content="{canon}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:image" content="https://pusane.net/assets/img/portrait.jpg">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0c0f13">
 <link rel="alternate" hreflang="en" href="{en_href}">
 <link rel="alternate" hreflang="tr" href="{tr_href}">
 <link rel="alternate" hreflang="x-default" href="{en_href}">
@@ -51,7 +51,7 @@ HEAD = '''<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{base}assets/css/site.css">
 <link rel="stylesheet" href="{base}assets/css/skin-swiss.css">
-<script>window.BASE='{base}';try{{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}}catch(e){{document.documentElement.dataset.theme='light'}}</script>{jsonld}
+<script>window.BASE='{base}';try{{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}}catch(e){{document.documentElement.dataset.theme='dark'}}</script>{jsonld}
 </head>
 <body>
 <a class="skip" href="#main">{skip}</a>
@@ -128,6 +128,16 @@ def person(lang):
                    'https://academics.bogazici.edu.tr/public/ali.pusane', 'https://avesis.bogazici.edu.tr/ali.pusane'],
     }
 
+def bust(page):
+    """Add ?v=<content hash> to local CSS/JS/data links so browsers fetch changed files at once."""
+    import hashlib
+    def ver(m):
+        path = ROOT + m.group(3)
+        if not os.path.exists(path): return m.group(0)
+        h = hashlib.md5(open(path, 'rb').read()).hexdigest()[:8]
+        return f'{m.group(1)}="{m.group(2)}{m.group(3)}?v={h}"'
+    return re.sub(r'(src|href)="((?:\.\./)?)(assets/(?:css|js|data)/[^"?]+)"', ver, page)
+
 for lang, c in L.items():
     os.makedirs(ROOT + c['out'], exist_ok=True)
     for name in FILES:
@@ -147,7 +157,7 @@ for lang, c in L.items():
                            og_locale='en_US' if lang == 'en' else 'tr_TR',
                            other_href=c['other'] + name, other_lang='tr' if lang == 'en' else 'en', **c) \
              + rebase(body.rstrip(), c['base']) + '\n' + FOOT.format(fnav=fnav, scripts=sc, **c)
-        open(ROOT + c['out'] + name, 'w').write(page)
+        open(ROOT + c['out'] + name, 'w').write(bust(page))
         print('wrote', c['out'] + name)
 
 # sitemap.xml with language alternates, and robots.txt pointing at it

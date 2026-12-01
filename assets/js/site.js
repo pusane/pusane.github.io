@@ -4,7 +4,7 @@
 
   // ---- theme -------------------------------------------------------------
   const stored = (() => { try { return localStorage.getItem('theme'); } catch (e) { return null; } })();
-  root.dataset.theme = stored || 'light';           // light by default, dark only on request
+  root.dataset.theme = stored || 'dark';            // dark by default; the toggle choice is remembered
   const isDark = () => root.dataset.theme === 'dark';
   document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
     btn.addEventListener('click', () => {
