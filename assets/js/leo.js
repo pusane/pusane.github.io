@@ -35,6 +35,57 @@
     Re = Math.min(H * (narrow ? 0.28 : 0.3), W * (narrow ? 0.22 : 0.125));
     cx = W * (narrow ? 0.7 : 0.715); cy = H * 0.48;
     readColors();
+    buildMap();
+  }
+
+  // ---- country outlines (assets/data/world.js, Natural Earth 1:110m) ----------
+  // The camera follows the ground station, so the map is fixed on screen and its
+  // paths are built once per resize.
+  let world = null, landPath = null, coastPath = null, borderPath = null;
+  function loadWorld() {
+    const D = window.WORLD; if (!D) return;
+    const arcs = D.arcs.map(str => {
+      if (!str) return [];
+      const n = str.split(',').map(v => parseInt(v, 36)), pts = []; let x = 0, y = 0;
+      for (let i = 0; i < n.length; i += 2) {
+        x += n[i]; y += n[i + 1];
+        const lo = x / D.q * DEG, la = y / D.q * DEG;
+        pts.push([Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)]);
+      }
+      return pts;
+    });
+    world = { arcs, rings: D.rings, border: new Set(D.border) };
+  }
+  // Earth-fixed point → screen (same as view(rotZ(v, earthRot())), without the time dependence)
+  function proj(v) {
+    const a = rotX(rotZ(v, -GS_LON + 90 * DEG + 0.35), 90 * DEG - TILT);
+    return { x: cx - a[0] * Re, y: cy + a[1] * Re, z: a[2] };
+  }
+  function buildMap() {
+    if (!world) return;
+    landPath = new Path2D(); coastPath = new Path2D(); borderPath = new Path2D();
+    for (const ring of world.rings) {
+      let first = true;
+      for (const ref of ring) {
+        const pts = ref >= 0 ? world.arcs[ref] : world.arcs[~ref].slice().reverse();
+        for (const v of pts) {
+          let p = proj(v);
+          // points on the far side are pushed onto the limb so the fill closes cleanly
+          if (p.z < 0) { const dx = p.x - cx, dy = p.y - cy, l = Math.hypot(dx, dy) || 1; p = { x: cx + dx / l * Re, y: cy + dy / l * Re }; }
+          first ? landPath.moveTo(p.x, p.y) : landPath.lineTo(p.x, p.y); first = false;
+        }
+      }
+      landPath.closePath();
+    }
+    world.arcs.forEach((pts, i) => {
+      const path = world.border.has(i) ? borderPath : coastPath;
+      let prev = null;
+      for (const v of pts) {
+        const p = proj(v);
+        if (p.z > 0 && prev && prev.z > 0) path.lineTo(p.x, p.y); else if (p.z > 0) path.moveTo(p.x, p.y);
+        prev = p;
+      }
+    });
   }
 
   // ---- geometry (unit sphere = Earth; z = north) ---------------------------
@@ -114,8 +165,13 @@
     ctx.fillStyle = colors.paper; ctx.globalAlpha = 0.55; ctx.fill();
     ctx.globalAlpha = 0.5; ctx.strokeStyle = colors.muted; ctx.lineWidth = 1; ctx.stroke();
     ctx.clip();
+    if (landPath) {
+      ctx.fillStyle = colors.ink; ctx.globalAlpha = 0.07; ctx.fill(landPath);
+      ctx.strokeStyle = colors.muted; ctx.lineWidth = 0.8; ctx.globalAlpha = 0.42; ctx.stroke(coastPath);
+      ctx.lineWidth = 0.5; ctx.globalAlpha = 0.2; ctx.stroke(borderPath);
+    }
     // graticule: front half only
-    ctx.globalAlpha = 0.13; ctx.lineWidth = 0.7;
+    ctx.strokeStyle = colors.muted; ctx.globalAlpha = landPath ? 0.06 : 0.13; ctx.lineWidth = 0.7;
     const line = pts => { ctx.beginPath(); let on = false; for (const v of pts) { const p = view(v); if (p.z > 0) { on ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); on = true; } else on = false; } ctx.stroke(); };
     for (let lat = -60; lat <= 60; lat += 30) line(Array.from({ length: 73 }, (_, i) => { const lo = i * 5 * DEG, la = lat * DEG; return rotZ([Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)], earthRot()); }));
     for (let lon = 0; lon < 360; lon += 30) line(Array.from({ length: 37 }, (_, i) => { const la = (-90 + i * 5) * DEG, lo = lon * DEG; return rotZ([Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)], earthRot()); }));
@@ -187,7 +243,7 @@
         ctx.restore();
       }
       ctx.save(); ctx.fillStyle = colors.accent; ctx.strokeStyle = colors.accent;
-      ctx.beginPath(); ctx.moveTo(g.x, g.y - 5); ctx.lineTo(g.x - 4, g.y + 3); ctx.lineTo(g.x + 4, g.y + 3); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.arc(g.x, g.y, 1.6, 0, TAU); ctx.fill();   // a small dot marks the station
       ctx.fillStyle = colors.muted; ctx.textAlign = 'right'; ctx.fillText('GS İstanbul', g.x - 8, g.y + 12);
       ctx.restore();
       // a refused request: dashed line to the satellite and a short note
@@ -249,6 +305,7 @@
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(box);
   new ResizeObserver(() => { const r = canvas.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) resize(); }).observe(box);
   document.addEventListener('themechange', readColors);
+  loadWorld();
   resize();
   // pre-roll so the Doppler plot already shows a pass
   for (let k = 0; k < 800; k++) { t += 33; updateLink(33); }
