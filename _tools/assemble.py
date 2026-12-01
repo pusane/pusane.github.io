@@ -136,7 +136,7 @@ def bust(page):
         if not os.path.exists(path): return m.group(0)
         h = hashlib.md5(open(path, 'rb').read()).hexdigest()[:8]
         return f'{m.group(1)}="{m.group(2)}{m.group(3)}?v={h}"'
-    return re.sub(r'(src|href)="((?:\.\./)?)(assets/(?:css|js|data)/[^"?]+)"', ver, page)
+    return re.sub(r'(src|href)="((?:\.\./)?)(assets/(?:(?:css|js|data)/[^"?]+|img/favicon\.svg))"', ver, page)
 
 for lang, c in L.items():
     os.makedirs(ROOT + c['out'], exist_ok=True)
