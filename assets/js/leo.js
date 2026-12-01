@@ -3,7 +3,9 @@
    satellites, 53° inclination). A ground station in İstanbul links to the
    highest satellite in view, keeps it until it drops below 10° elevation,
    then hands over. The link's Doppler shift is plotted live: the familiar
-   S-curve of a satellite pass. */
+   S-curve of a satellite pass. Clicking (or tapping) near a satellite
+   switches the link to it by hand; one below the station's horizon is
+   refused with "NO LOS". */
 (function () {
   const box = document.querySelector('[data-leo]');
   if (!box) return;
@@ -17,6 +19,8 @@
 
   let W = 0, H = 0, dpr = 1, colors = {}, visible = true, last = 0, acc = 0, t = 0;
   let cx = 0, cy = 0, Re = 0, link = -1, prevRange = null, dop = [], hoAt = -1e9, hoFrom = -1, sampleAcc = 0;
+  let P = [], hover = -1, manual = false, hoManual = false, noLos = null;   // noLos: {i, at}
+  const host = box.closest('.page-hero, .hero') || box.parentElement;
   const sats = [];
   for (let p = 0; p < PLANES; p++) for (let s = 0; s < PER; s++)
     sats.push({ id: p * PER + s + 1, raan: p * TAU / PLANES, u0: s * TAU / PER + p * TAU / (PLANES * PER) * 2 });
@@ -65,7 +69,7 @@
       const rising = i => len(sub(satPos(sats[i], t + 500), g)) < len(sub(satPos(sats[i], t), g));
       const pick = ok => { let b = -1; el.forEach((e, i) => { if (e >= MIN_EL && ok(i) && (b < 0 || e > el[b])) b = i; }); return b; };
       let best = pick(rising); if (best < 0) best = pick(() => true);
-      if (best !== link) { if (link >= 0) { hoAt = t; hoFrom = link; } link = best; prevRange = null; dop.push(null); }
+      if (best !== link) { if (link >= 0) { hoAt = t; hoFrom = link; hoManual = false; } link = best; manual = false; prevRange = null; dop.push(null); }
     }
     if (link >= 0) {
       const range = len(sub(satPos(sats[link], t), g));
@@ -74,7 +78,34 @@
       else if (sampleAcc >= 100) { dop.push(-(range - prevRange) / sampleAcc); prevRange = range; sampleAcc = 0; }   // closing → positive shift
     }
     if (dop.length > 260) dop.splice(0, dop.length - 260);
+    box.dataset.link = link >= 0 ? sats[link].id : '';
   }
+
+  // ---- pointer: hover highlight and click-to-link ----------------------------
+  function nearest(e, radius) {
+    const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = -1, bd = radius;
+    P.forEach((p, i) => { if (hidden(p)) return; const dd = Math.hypot(p.x - x, p.y - y); if (dd < bd) { bd = dd; best = i; } });
+    return best;
+  }
+  function choose(i) {
+    const g = gsPos();
+    if (elevation(satPos(sats[i], t), g) < MIN_EL) { noLos = { i, at: t }; return; }   // below the horizon: no line of sight
+    if (i !== link) { hoAt = t; hoFrom = link; hoManual = true; link = i; prevRange = null; dop.push(null); }
+    manual = true; noLos = null;
+    if (reduce) draw(performance.now());
+  }
+  host.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    hover = nearest(e, 26);
+    host.style.cursor = hover >= 0 ? 'pointer' : '';
+  }, { passive: true });
+  host.addEventListener('pointerleave', () => { hover = -1; host.style.cursor = ''; }, { passive: true });
+  host.addEventListener('click', e => {
+    if (e.target.closest('a, button, input, select, textarea')) return;
+    const i = nearest(e, e.pointerType === 'touch' ? 70 : 48);
+    if (i >= 0) choose(i);
+  });
 
   // ---- drawing ----------------------------------------------------------------
   function drawGlobe() {
@@ -113,7 +144,7 @@
     ctx.font = '10px ' + cssVar('--mono');
     drawGlobe(); drawOrbits();
 
-    const P = sats.map(s => view(satPos(s, t)));
+    P = sats.map(s => view(satPos(s, t)));
     // intra-plane neighbours: faint inter-satellite links
     ctx.save(); ctx.strokeStyle = colors.cool; ctx.lineWidth = 0.7; ctx.globalAlpha = 0.18; ctx.setLineDash([2, 3]);
     for (let i = 0; i < sats.length; i++) {
@@ -129,6 +160,13 @@
       ctx.fillRect(p.x - (i === link ? 2.5 : 1.6), p.y - (i === link ? 2.5 : 1.6), i === link ? 5 : 3.2, i === link ? 5 : 3.2);
     }
     ctx.globalAlpha = 1;
+    if (hover >= 0 && !hidden(P[hover])) {
+      ctx.save(); ctx.strokeStyle = colors.accent; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.9;
+      ctx.beginPath(); ctx.arc(P[hover].x, P[hover].y, 7, 0, TAU); ctx.stroke();
+      ctx.fillStyle = colors.accent; ctx.textAlign = 'left';
+      if (hover !== link) ctx.fillText('S' + String(sats[hover].id).padStart(2, '0'), P[hover].x + 9, P[hover].y + 12);
+      ctx.restore();
+    }
 
     // ground station and its link
     const g = view(gsPos());
@@ -145,20 +183,30 @@
           ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.arc(g.x + (s.x - g.x) * b, g.y + (s.y - g.y) * b, 1.3, 0, TAU); ctx.fill();
         }
         ctx.globalAlpha = 0.9; ctx.textAlign = 'left';
-        ctx.fillText('S' + String(sats[link].id).padStart(2, '0'), s.x + 7, s.y - 5);
+        ctx.fillText('S' + String(sats[link].id).padStart(2, '0') + (manual ? ' · FORCED' : ''), s.x + 7, s.y - 5);
         ctx.restore();
       }
       ctx.save(); ctx.fillStyle = colors.accent; ctx.strokeStyle = colors.accent;
       ctx.beginPath(); ctx.moveTo(g.x, g.y - 5); ctx.lineTo(g.x - 4, g.y + 3); ctx.lineTo(g.x + 4, g.y + 3); ctx.closePath(); ctx.fill();
       ctx.fillStyle = colors.muted; ctx.textAlign = 'right'; ctx.fillText('GS İstanbul', g.x - 8, g.y + 12);
       ctx.restore();
+      // a refused request: dashed line to the satellite and a short note
+      const nl = noLos && (t - noLos.at) / 1600;
+      if (nl !== null && nl >= 0 && nl < 1 && !hidden(P[noLos.i])) {
+        const s = P[noLos.i];
+        ctx.save(); ctx.globalAlpha = 1 - nl; ctx.strokeStyle = colors.muted; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(g.x, g.y); ctx.lineTo(s.x, s.y); ctx.stroke();
+        ctx.fillStyle = colors.muted; ctx.textAlign = 'left';
+        ctx.fillText('S' + String(sats[noLos.i].id).padStart(2, '0') + ' · NO LOS', s.x + 8, s.y + 12);
+        ctx.restore();
+      }
     }
     // handover note
     const ho = (t - hoAt) / 2200;
     if (ho >= 0 && ho < 1 && link >= 0) {
       ctx.save(); ctx.globalAlpha = 1 - ho; ctx.fillStyle = colors.accent; ctx.textAlign = 'left';
       const w = Math.min(170, W * 0.15), xs = W - w - Math.max(20, W * 0.03), y = Math.max(H * 0.17, 52);
-      if (W >= 700) ctx.fillText('HANDOVER  S' + String(sats[hoFrom].id).padStart(2, '0') + ' → S' + String(sats[link].id).padStart(2, '0'), xs, y + 46 + 15);
+      if (W >= 700) ctx.fillText((hoManual ? 'FORCED HANDOVER  S' : 'HANDOVER  S') + String(sats[hoFrom].id).padStart(2, '0') + ' → S' + String(sats[link].id).padStart(2, '0'), xs, y + 46 + 15);
       ctx.restore();
     }
     drawDoppler();
