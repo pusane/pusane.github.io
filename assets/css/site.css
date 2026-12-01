@@ -346,6 +346,7 @@ a.card h3 { margin-top: 0; padding-right: 28px; }
 @keyframes pt-drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.06) translate(-2%, -1%); } }
 @media (prefers-reduced-motion: reduce) { .pt-tile img { animation: none; } .eq { transition: none; } }
 .pt-sil .pt-tile { overflow: visible; }
-.pt-sil .pt-tile img.on { opacity: .32; }
+.pt-sil .pt-tile img { filter: blur(var(--pt-blur, 1px)); object-fit: contain; object-position: 50% 100%; transition-duration: 1.2s; }
+.pt-sil .pt-tile img.on { opacity: .5; }
 .pt-layer:not(.pt-sil) .pt-tile { -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 46%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 60% 62% at 50% 46%, #000 45%, transparent 100%); }
 .pt-layer:not(.pt-sil) .pt-tile img.on { opacity: .5; }
