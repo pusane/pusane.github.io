@@ -325,7 +325,7 @@ dialog.viewer::backdrop { background: rgba(10, 11, 13, .72); backdrop-filter: bl
 .lang-btn:hover { color: var(--accent); }
 :root[data-theme="dark"] .affil-logo { background: #fff; border-radius: 50%; padding: 2px; }
 a.card h3 { margin-top: 0; padding-right: 28px; }
-/* page headers with a quiet animated background (e.g. radar on Research) */
+/* page headers with a quiet animated background (e.g. beamforming on Research) */
 .page-hero.has-bg { position: relative; overflow: hidden; isolation: isolate; }
 .page-hero.has-bg .hero-bg { opacity: .85;
   -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 35%, #000 62%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
