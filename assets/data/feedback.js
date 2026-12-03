@@ -108,6 +108,12 @@ window.FEEDBACK = {
    ]
   },
   {
+   "term": "Fall 2025",
+   "imgs": [
+    "assets/img/feedback/ee-214-fall-2025.png"
+   ]
+  },
+  {
    "term": "Fall 2019",
    "imgs": [
     "assets/img/feedback/ee-313-fall-2019.png"
@@ -151,6 +157,12 @@ window.FEEDBACK = {
   }
  ],
  "EE 371": [
+  {
+   "term": "Fall 2025",
+   "imgs": [
+    "assets/img/feedback/ee-371-fall-2025.png"
+   ]
+  },
   {
    "term": "Fall 2024",
    "imgs": [
