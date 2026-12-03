@@ -71,7 +71,7 @@
     ['Massoud', 'Pourmandi', 2023, 'co-advised with Şefik Şuayb Arslan'],
     ['Muhammet Yaser', 'Yağan', 2026, 'co-advised with İbrahim Hökelek']
   ];
-  const RH = 72, TOP = 30, W = 1060, ME_Y = TOP + 26 * RH, BUS = ME_Y + 58, KID_Y = ME_Y + 86, H = KID_Y + 70;
+  const RH = 72, TOP = 30, W = 1060, ME_Y = TOP + 26 * RH, BUS = ME_Y + 58, KID_Y = ME_Y + 86, H = KID_Y + 98;
   const kx = i => 62 + i * (936 / (KIDS.length - 1));
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const y = id => TOP + N[id][3] * RH;
@@ -98,11 +98,13 @@
   KIDS.forEach((k, i) => {
     const x = kx(i), label = k[0] + ' ' + k[1];
     out += `<g class="g-node g-kid" data-id="k${i}" tabindex="0" role="button" aria-label="${label}, PhD ${k[2]}">
-      <rect class="hit" x="${x - 50}" y="${KID_Y - 14}" width="100" height="74"/>
+      <rect class="hit" x="${x - 50}" y="${KID_Y - 14}" width="100" height="100"/>
       <circle class="dot" cx="${x}" cy="${KID_Y - 8}" r="3.2"/>
       <text class="nm" x="${x}" y="${KID_Y + 12}">${k[0]}</text>
       <text class="nm" x="${x}" y="${KID_Y + 29}">${k[1]}</text>
-      <text class="in" x="${x}" y="${KID_Y + 45}">${k[2]}</text></g>`;
+      <text class="in" x="${x}" y="${KID_Y + 45}">Boğaziçi</text>
+      <text class="in" x="${x}" y="${KID_Y + 58}">${document.documentElement.lang === 'tr' ? 'Üniversitesi' : 'University'}</text>
+      <text class="in" x="${x}" y="${KID_Y + 73}">${k[2]}</text></g>`;
   });
   svg.innerHTML = out;
   const lineage = () => svg.querySelectorAll('.g-kid, .kids-edges .g-edge').forEach(e => e.classList.add('on'));
