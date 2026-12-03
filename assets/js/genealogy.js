@@ -151,7 +151,24 @@
     readout.innerHTML = TR ? (id === 'pusane' ? `Bu benim. Altta ${KIDS.length} doktora mezunum yer alıyor; soy ağacı devam ediyor.` : `<b>${nm}</b>, benden ${d} kuşak geride: akademik ${d === 1 ? 'babam' : d === 2 ? 'dedem' : d === 3 ? 'büyük dedem' : (d - 2) + '. kuşaktan büyük dedem'}.`) : id === 'pusane' ? `That’s me. Below are my ${KIDS.length} doctoral graduates — the line continues.`
       : `<b>${nm}</b> is my academic ${d === 1 ? 'parent' : d === 2 ? 'grandparent' : d === 3 ? 'great-grandparent' : (d - 2) + '× great-grandparent'} — ${d} generation${d > 1 ? 's' : ''} back.`;
   }
-  svg.addEventListener('click', e => { const g = e.target.closest('.g-node'); select(g ? g.dataset.id : null); });
+  // ---- portrait beside the tree on hover (or tap): placed on the emptier side of that row ----
+  const PW = 118, PH = 150, PHOTO = { wsnellius: 'snellius', pusane: '../portrait' }, NOPHOTO = { naibod: 1 };
+  svg.insertAdjacentHTML('beforeend', `<g class="g-photo" aria-hidden="true"><rect class="frame" width="${PW}" height="${PH}" rx="10"/><clipPath id="g-photo-clip"><rect width="${PW}" height="${PH}" rx="10"/></clipPath><image width="${PW}" height="${PH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#g-photo-clip)"/></g>`);
+  const photo = svg.querySelector('.g-photo'), photoImg = photo.querySelector('image');
+  function showPhoto(id) {
+    if (!id || !N[id] || NOPHOTO[id]) { photo.classList.remove('on'); return; }
+    const lvl = N[id][3], row = Object.keys(N).filter(k => N[k][3] === lvl).map(k => N[k][4]);
+    const left = Math.min(...row) - 150, right = W - (Math.max(...row) + 150);   // free room either side of the row
+    const x = left >= right ? Math.max(8, left - PW - 16) : Math.min(W - PW - 8, W - right + 16);
+    const yy = Math.max(4, Math.min(H - PH - 4, y(id) - 14 - PH / 2));
+    photoImg.setAttribute('href', (window.BASE || '') + 'assets/img/portraits/' + (PHOTO[id] || id) + '.jpg');
+    photo.setAttribute('transform', `translate(${x},${yy})`);
+    photo.classList.add('on');
+  }
+  svg.addEventListener('pointerover', e => { const g = e.target.closest('.g-node'); if (g && e.pointerType === 'mouse') showPhoto(g.dataset.id); });
+  svg.addEventListener('pointerout', e => { const g = e.target.closest('.g-node'); if (g && e.pointerType === 'mouse' && !g.contains(e.relatedTarget)) showPhoto(svg.querySelector('.root') ? svg.querySelector('.root').dataset.id : null); });
+  svg.addEventListener('focusin', e => { const g = e.target.closest('.g-node'); if (g) showPhoto(g.dataset.id); });
+  svg.addEventListener('click', e => { const g = e.target.closest('.g-node'); select(g ? g.dataset.id : null); showPhoto(g ? g.dataset.id : null); });
   svg.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.g-node')) { e.preventDefault(); select(e.target.closest('.g-node').dataset.id); } });
   document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.jump; select(id);

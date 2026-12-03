@@ -1,0 +1,133 @@
+{
+ "_note": "Credits for portraits added Dec 2026 (assets/img/portraits/<key>.jpg). The 18 earlier portraits are public-domain images from Wikimedia Commons. Still missing: Valentine Naibod (only a horoscope chart survives).",
+ "ceulen": {
+  "page": "https://commons.wikimedia.org/wiki/File:Portret_van_Ludolph_van_Ceulen,_RP-P-OB-15.347.jpg",
+  "license": "CC0",
+  "artist": "Rijksmuseum"
+ },
+ "costello": {
+  "page": "https://ee.nd.edu/faculty/dan-costello/",
+  "license": "© University of Notre Dame",
+  "artist": ""
+ },
+ "erpenius": {
+  "page": "https://commons.wikimedia.org/wiki/File:Portret_van_Thomas_Erpenius,_RP-P-1906-1568.jpg",
+  "license": "CC0",
+  "artist": "Rijksmuseum"
+ },
+ "fano": {
+  "page": "https://commons.wikimedia.org/wiki/File:Robert_Fano_2012-03-13.jpg",
+  "license": "CC BY 3.0",
+  "artist": "121a0012"
+ },
+ "gerling": {
+  "page": "https://commons.wikimedia.org/wiki/File:Christian_Ludwig_Gerling.jpg",
+  "license": "Public domain",
+  "artist": ""
+ },
+ "golius": {
+  "page": "https://commons.wikimedia.org/wiki/File:Portret_van_Jacob_Golius,_hoogleraar_Arabisch_en_Wiskunde_te_Leiden_Icones_81.tiff",
+  "license": "CC BY 4.0",
+  "artist": ""
+ },
+ "guillemin": {
+  "page": "https://mitmuseum.mit.edu/collections/object/GCP-00009474",
+  "license": "© MIT Museum",
+  "artist": "cropped from a 1949 photograph with Manuel Cerrillo-Valdivia"
+ },
+ "hausen": {
+  "page": "https://commons.wikimedia.org/wiki/File:Christian-August-Hausen-d_J.jpg",
+  "license": "Public domain",
+  "artist": "Elias Gottlob Hausmann, (1695-1774)Johann Martin Bernigeroth (1713-1767)"
+ },
+ "hegius": {
+  "page": "https://commons.wikimedia.org/wiki/File:Fantasieportret_Alexander_Hegius.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "PeHa"
+ },
+ "kastner": {
+  "page": "https://commons.wikimedia.org/wiki/File:Abraham_Gotthelf_K%C3%A4stner.jpg",
+  "license": "Public domain",
+  "artist": ""
+ },
+ "langsdorf": {
+  "page": "https://commons.wikimedia.org/wiki/File:Langsdorf_Karl_Christian1.jpg",
+  "license": "Public domain",
+  "artist": "zeitgenössischer Stecher"
+ },
+ "massey": {
+  "page": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Massey,_James_L._(1934-2013)-Portr_16742.tif",
+  "license": "CC BY-SA 4.0",
+  "artist": "Unbekannt"
+ },
+ "mencke": {
+  "page": "https://commons.wikimedia.org/wiki/File:Otto_Mencke.jpg",
+  "license": "Public domain",
+  "artist": ""
+ },
+ "milich": {
+  "page": "https://commons.wikimedia.org/wiki/File:Jacob_Milich._Line_engraving_by_T._de_Bry,_1650._Wellcome_V0004012.jpg",
+  "license": "CC BY 4.0",
+  "artist": ""
+ },
+ "ohm": {
+  "page": "https://commons.wikimedia.org/wiki/File:Martin_Ohm2.gif",
+  "license": "Public domain",
+  "artist": ""
+ },
+ "pfaff": {
+  "page": "https://commons.wikimedia.org/wiki/File:Johann_Friedrich_Pfaff.jpg",
+  "license": "Public domain",
+  "artist": "unknown"
+ },
+ "reinhold": {
+  "page": "https://vi.wikipedia.org/wiki/T%E1%BA%ADp_tin:Erasmus_reinhold.jpg",
+  "license": "Vietnamese Wikipedia (attribution as given there)",
+  "artist": "woodcut; the Linda Hall Library notes no portrait of Reinhold is known to be authentic"
+ },
+ "rsnellius": {
+  "page": "https://commons.wikimedia.org/wiki/File:Rudolph_Snellius.gif",
+  "license": "Public domain",
+  "artist": "Theodor de Bry"
+ },
+ "schooten": {
+  "page": "https://commons.wikimedia.org/wiki/File:Frans_van_schooten_jr.jpg",
+  "license": "Public domain",
+  "artist": "Leendert Springer"
+ },
+ "stampioen": {
+  "page": "https://commons.wikimedia.org/wiki/File:Portret_van_Johannes_Stampioen,_RP-P-1906-894.jpg",
+  "license": "CC0 (Rijksmuseum)",
+  "artist": ""
+ },
+ "standonck": {
+  "page": "https://commons.wikimedia.org/wiki/File:Jan_Standonck_(1453-1504).jpg",
+  "license": "Public domain",
+  "artist": "J. C. Robin (painter); J. B. Guyard (engraver)"
+ },
+ "tremellius": {
+  "page": "https://commons.wikimedia.org/wiki/File:Immanuel_Tremellius.PNG",
+  "license": "Public domain",
+  "artist": ""
+ },
+ "weigel": {
+  "page": "https://commons.wikimedia.org/wiki/File:ErhardWeigelNessenthaler.jpg",
+  "license": "Public domain",
+  "artist": "Elias Nessenthaler († 1714)"
+ },
+ "wichmann": {
+  "page": "https://commons.wikimedia.org/wiki/File:Johann-Christoph-Wichmannsh.jpg",
+  "license": "Public domain",
+  "artist": "Unknown authorUnknown author"
+ },
+ "wozencraft": {
+  "page": "https://ethw.org/John_M._Wozencraft",
+  "license": "© IEEE / ETHW",
+  "artist": ""
+ },
+ "zasius": {
+  "page": "https://commons.wikimedia.org/wiki/File:Portret_van_Ulrich_Zasius_Huldrichus_Zasius_Constantiensis_(titel_op_object),_RP-P-OB-31.459.jpg",
+  "license": "CC0",
+  "artist": "Rijksmuseum"
+ }
+}

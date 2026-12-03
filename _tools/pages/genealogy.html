@@ -1,6 +1,6 @@
-Academic genealogy — Ali Emre Pusane|An interactive academic family tree from Erasmus and Leibniz through Euler, Gauss, Klein, Fano and Massey to Ali Emre Pusane.|genealogy|assets/js/genealogy.js,assets/js/portraits.js
+Academic genealogy — Ali Emre Pusane|An interactive academic family tree from Erasmus and Leibniz through Euler, Gauss, Klein, Fano and Massey to Ali Emre Pusane.|genealogy|assets/js/genealogy.js,assets/js/graduation.js
 <section class="page-hero has-bg">
-  <div class="hero-bg" data-portraits="[&quot;assets/img/portraits/erasmus.jpg&quot;, &quot;assets/img/portraits/snellius.jpg&quot;, &quot;assets/img/portraits/mersenne.jpg&quot;, &quot;assets/img/portraits/huygens.jpg&quot;, &quot;assets/img/portraits/leibniz.jpg&quot;, &quot;assets/img/portraits/jbernoulli.jpg&quot;, &quot;assets/img/portraits/johbernoulli.jpg&quot;, &quot;assets/img/portraits/euler.jpg&quot;, &quot;assets/img/portraits/lagrange.jpg&quot;, &quot;assets/img/portraits/fourier.jpg&quot;, &quot;assets/img/portraits/poisson.jpg&quot;, &quot;assets/img/portraits/gauss.jpg&quot;, &quot;assets/img/portraits/dirichlet.jpg&quot;, &quot;assets/img/portraits/plucker.jpg&quot;, &quot;assets/img/portraits/lipschitz.jpg&quot;, &quot;assets/img/portraits/klein.jpg&quot;, &quot;assets/img/portraits/lindemann.jpg&quot;, &quot;assets/img/portraits/sommerfeld.jpg&quot;]" data-blur="2" aria-hidden="true"></div>
+  <div class="hero-bg" data-graduation aria-hidden="true"><canvas></canvas></div>
   <div class="wrap">
     <h1 class="reveal">Academic genealogy</h1>
   </div>
@@ -14,7 +14,7 @@ Academic genealogy — Ali Emre Pusane|An interactive academic family tree from 
     <div class="gen-scroll reveal">
       <svg data-gen role="img" aria-label="Academic genealogy tree of Ali Emre Pusane"></svg>
     </div>
-    <p class="muted mono mt-s" style="font-size:12px">Years are dissertation years. Source: <a href="https://www.mathgenealogy.org" rel="noopener">Mathematics Genealogy Project</a>. Portraits: Wikimedia Commons (public domain). On a narrow screen, scroll sideways.</p>
+    <p class="muted mono mt-s" style="font-size:12px">Years are dissertation years. Source: <a href="https://www.mathgenealogy.org" rel="noopener">Mathematics Genealogy Project</a>. On a narrow screen, scroll sideways.</p>
     <div class="erdos reveal">
       <h2>Erdős number</h2>
       <ol class="erdos-path" aria-label="Co-authorship path from Ali Emre Pusane to Paul Erdős">
@@ -25,10 +25,52 @@ Academic genealogy — Ali Emre Pusane|An interactive academic family tree from 
       </ol>
       <p class="muted mono" style="font-size:12px">Shortest co-authorship path to Paul Erdős. The first link is <i>Implementation aspects of LDPC convolutional codes</i> (IEEE Transactions on Communications, 2008); the others come from the Erdős Number Project data. Source: <a href="https://www.underleaf.ai/tools/erdos-number?author=Al%C3%AD+Emre+Pusane&amp;number=3" rel="noopener">Underleaf Erdős number lookup</a>.</p>
     </div>
+    <details class="credits mt-m">
+      <summary class="muted mono">Portrait credits</summary>
+      <p class="muted" style="font-size:13px">Portraits not listed here are public-domain images from Wikimedia Commons. Hover over a name in the tree (or tap it) to see the portrait.</p>
+      <ul>
+          <li><b>Ludolph van Ceulen</b> — <a href="https://commons.wikimedia.org/wiki/File:Portret_van_Ludolph_van_Ceulen,_RP-P-OB-15.347.jpg" rel="noopener">commons.wikimedia.org</a>, CC0 (Rijksmuseum)</li>
+          <li><b>Thomas Erpenius</b> — <a href="https://commons.wikimedia.org/wiki/File:Portret_van_Thomas_Erpenius,_RP-P-1906-1568.jpg" rel="noopener">commons.wikimedia.org</a>, CC0 (Rijksmuseum)</li>
+          <li><b>Robert M. Fano</b> — <a href="https://commons.wikimedia.org/wiki/File:Robert_Fano_2012-03-13.jpg" rel="noopener">commons.wikimedia.org</a>, CC BY 3.0 (121a0012)</li>
+          <li><b>Christian Ludwig Gerling</b> — <a href="https://commons.wikimedia.org/wiki/File:Christian_Ludwig_Gerling.jpg" rel="noopener">commons.wikimedia.org</a>, Public domain</li>
+          <li><b>Jacobus Golius</b> — <a href="https://commons.wikimedia.org/wiki/File:Portret_van_Jacob_Golius,_hoogleraar_Arabisch_en_Wiskunde_te_Leiden_Icones_81.tiff" rel="noopener">commons.wikimedia.org</a>, CC BY 4.0</li>
+          <li><b>Ernst Guillemin</b> — <a href="https://mitmuseum.mit.edu/collections/object/GCP-00009474" rel="noopener">mitmuseum.mit.edu</a>, © MIT Museum (cropped from a 1949 photograph with Manuel Cerrillo-Valdivia)</li>
+          <li><b>Christian August Hausen</b> — <a href="https://commons.wikimedia.org/wiki/File:Christian-August-Hausen-d_J.jpg" rel="noopener">commons.wikimedia.org</a>, Public domain (Elias Gottlob Hausmann, (1695-1774)Johann Martin Bernigeroth (1713-1767))</li>
+          <li><b>Alexander Hegius</b> — <a href="https://commons.wikimedia.org/wiki/File:Fantasieportret_Alexander_Hegius.jpg" rel="noopener">commons.wikimedia.org</a>, CC BY-SA 4.0 (fantasy portrait, a medallion on a building in Deventer)</li>
+          <li><b>Daniel J. Costello, Jr.</b> — <a href="https://ee.nd.edu/faculty/dan-costello/" rel="noopener">ee.nd.edu</a>, © University of Notre Dame</li>
+          <li><b>Frans van Schooten, Jr.</b> — <a href="https://commons.wikimedia.org/wiki/File:Frans_van_schooten_jr.jpg" rel="noopener">commons.wikimedia.org</a>, Public domain (Leendert Springer)</li>
+          <li><b>Jan Jansz Stampioen, Jr.</b> — <a href="https://commons.wikimedia.org/wiki/File:Portret_van_Johannes_Stampioen,_RP-P-1906-894.jpg" rel="noopener">commons.wikimedia.org</a>, CC0 (Rijksmuseum)</li>
+          <li><b>Abraham Gotthelf Kästner</b> — <a href="https://commons.wikimedia.org/wiki/File:Abraham_Gotthelf_K%C3%A4stner.jpg" rel="noopener">commons.wikimedia.org</a>, Public domain</li>
+          <li><b>Karl Christian von Langsdorf</b> — <a href="https://commons.wikimedia.org/wiki/File:Langsdorf_Karl_Christian1.jpg" rel="noopener">commons.wikimedia.org</a>, Public domain (zeitgenössischer Stecher)</li>
+          <li><b>James L. Massey</b> — <a href="https://commons.wikimedia.org/wiki/File:ETH-BIB-Massey,_James_L._(1934-2013)-Portr_16742.tif" rel="noopener">commons.wikimedia.org</a>, CC BY-SA 4.0 (Unbekannt)</li>
+          <li><b>Otto Mencke</b> — <a href="https://commons.wikimedia.org/wiki/File:Otto_Mencke.jpg" rel="noopener">commons.wikimedia.org</a>, Public domain</li>
+          <li><b>Jakob Milich</b> — <a href="https://commons.wikimedia.org/wiki/File:Jacob_Milich._Line_engraving_by_T._de_Bry,_1650._Wellcome_V0004012.jpg" rel="noopener">commons.wikimedia.org</a>, CC BY 4.0</li>
+          <li><b>Martin Ohm</b> — <a href="https://commons.wikimedia.org/wiki/File:Martin_Ohm2.gif" rel="noopener">commons.wikimedia.org</a>, Public domain</li>
+          <li><b>Johann Friedrich Pfaff</b> — <a href="https://commons.wikimedia.org/wiki/File:Johann_Friedrich_Pfaff.jpg" rel="noopener">commons.wikimedia.org</a>, Public domain (unknown)</li>
+          <li><b>Erasmus Reinhold</b> — <a href="https://vi.wikipedia.org/wiki/T%E1%BA%ADp_tin:Erasmus_reinhold.jpg" rel="noopener">vi.wikipedia.org</a>, Vietnamese Wikipedia (attribution as given there) (no portrait of Reinhold is known to be authentic)</li>
+          <li><b>Rudolph Snellius</b> — <a href="https://commons.wikimedia.org/wiki/File:Rudolph_Snellius.gif" rel="noopener">commons.wikimedia.org</a>, Public domain (Theodor de Bry)</li>
+          <li><b>Jan Standonck</b> — <a href="https://commons.wikimedia.org/wiki/File:Jan_Standonck_(1453-1504).jpg" rel="noopener">commons.wikimedia.org</a>, Public domain (J. C. Robin (painter); J. B. Guyard (engraver))</li>
+          <li><b>Immanuel Tremellius</b> — <a href="https://commons.wikimedia.org/wiki/File:Immanuel_Tremellius.PNG" rel="noopener">commons.wikimedia.org</a>, Public domain</li>
+          <li><b>Erhard Weigel</b> — <a href="https://commons.wikimedia.org/wiki/File:ErhardWeigelNessenthaler.jpg" rel="noopener">commons.wikimedia.org</a>, Public domain (Elias Nessenthaler († 1714))</li>
+          <li><b>J. C. Wichmannshausen</b> — <a href="https://commons.wikimedia.org/wiki/File:Johann-Christoph-Wichmannsh.jpg" rel="noopener">commons.wikimedia.org</a>, Public domain (Unknown authorUnknown author)</li>
+          <li><b>John M. Wozencraft</b> — <a href="https://ethw.org/John_M._Wozencraft" rel="noopener">ethw.org</a>, © IEEE / ETHW</li>
+          <li><b>Ulrich Zasius</b> — <a href="https://commons.wikimedia.org/wiki/File:Portret_van_Ulrich_Zasius_Huldrichus_Zasius_Constantiensis_(titel_op_object),_RP-P-OB-31.459.jpg" rel="noopener">commons.wikimedia.org</a>, CC0 (Rijksmuseum)</li>
+      </ul>
+    </details>
   </div>
 </section>
 
 <style>
+  .page-hero.has-bg .hero-bg[data-graduation] { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.12) 0%, rgba(0,0,0,.55) 30%, #000 50%); mask-image: linear-gradient(to right, rgba(0,0,0,.12) 0%, rgba(0,0,0,.55) 30%, #000 50%); }
+  @media (max-width: 700px) { .page-hero:has(.hero-bg[data-graduation]) { padding-bottom: 96px; } }
+  .gen-scroll { position: relative; }
+  .g-photo { opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .g-photo.on { opacity: 1; }
+  .g-photo .frame { fill: var(--paper-2); stroke: var(--rule); stroke-width: 1; }
+  .credits summary { cursor: pointer; font-size: 12px; }
+  .credits ul { margin: 10px 0 0; padding-left: 18px; columns: 2 320px; column-gap: 32px; font-size: 13px; color: var(--muted); }
+  .credits li { break-inside: avoid; margin-bottom: 4px; }
+  .credits li b { color: var(--ink-2); font-weight: 500; }
   .erdos { margin-top: clamp(48px, 6vw, 72px); border-top: 1px solid var(--ink); padding-top: 24px; }
   .erdos h2 { margin: 0; }
   .erdos-path { list-style: none; padding: 0; margin: 22px 0 14px; display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: 14px; }
