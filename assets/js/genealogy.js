@@ -157,15 +157,25 @@
   const PW = 118, PH = 150, PHOTO = { wsnellius: 'snellius', pusane: '../portrait' }, NOPHOTO = { naibod: 1 };
   svg.insertAdjacentHTML('beforeend', `<g class="g-photo" aria-hidden="true"><rect class="frame" width="${PW}" height="${PH}" rx="10"/><clipPath id="g-photo-clip"><rect width="${PW}" height="${PH}" rx="10"/></clipPath><image width="${PW}" height="${PH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#g-photo-clip)"/></g>`);
   const photo = svg.querySelector('.g-photo'), photoImg = photo.querySelector('image');
+  const src = id => (window.BASE || '') + 'assets/img/portraits/' + (PHOTO[id] || id) + '.jpg';
+  // decode every portrait ahead of time, so a hover never shows the previous face first
+  const ready = {};
+  const preload = id => ready[id] || (ready[id] = new Promise(res => { const im = new Image(); im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(res, res); im.onerror = res; im.src = src(id); }));
+  const preloadAll = () => Object.keys(N).filter(id => !NOPHOTO[id]).forEach(preload);
+  if ('requestIdleCallback' in window) requestIdleCallback(preloadAll, { timeout: 2500 }); else setTimeout(preloadAll, 1200);
+  let want = null;
   function showPhoto(id) {
+    want = id;
     if (!id || !N[id] || NOPHOTO[id]) { photo.classList.remove('on'); return; }
     const lvl = N[id][3], row = Object.keys(N).filter(k => N[k][3] === lvl).map(k => N[k][4]);
     const left = Math.min(...row) - 150, right = W - (Math.max(...row) + 150);   // free room either side of the row
     const x = left >= right ? Math.max(8, left - PW - 16) : Math.min(W - PW - 8, W - right + 16);
     const yy = Math.max(4, Math.min(H - PH - 4, y(id) - 14 - PH / 2));
-    photoImg.setAttribute('href', (window.BASE || '') + 'assets/img/portraits/' + (PHOTO[id] || id) + '.jpg');
-    photo.setAttribute('transform', `translate(${x},${yy})`);
-    photo.classList.add('on');
+    const place = () => { photoImg.setAttribute('href', src(id)); photo.setAttribute('transform', `translate(${x},${yy})`); photo.classList.add('on'); };
+    let done = false;
+    preload(id).then(() => { done = true; if (want === id) place(); });
+    // not decoded yet: hide the old face rather than show it in the new place
+    Promise.resolve().then(() => { if (!done && want === id) photo.classList.remove('on'); });
   }
   svg.addEventListener('pointerover', e => { const g = e.target.closest('.g-node'); if (g && e.pointerType === 'mouse') showPhoto(g.dataset.id); });
   svg.addEventListener('pointerout', e => { const g = e.target.closest('.g-node'); if (g && e.pointerType === 'mouse' && !g.contains(e.relatedTarget)) showPhoto(svg.querySelector('.root') ? svg.querySelector('.root').dataset.id : null); });
