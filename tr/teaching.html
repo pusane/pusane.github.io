@@ -73,7 +73,11 @@
 <style>
   .chip.eval { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 500; padding: 9px 14px; }
   .chip.eval:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .chip.eval .n { opacity: .75; }
+  .chip.eval { gap: 8px; }
+  .chip.eval .n { font: 600 14px/1 var(--mono); opacity: 1; color: #fff; background: var(--cool); min-width: 24px; padding: 5px 7px; border-radius: 999px; text-align: center; }
+  .chip.eval:hover .n { background: #fff; color: var(--accent); }
+  [data-theme="dark"] .chip.eval .n { color: #0c0f13; }
+  [data-theme="dark"] .chip.eval:hover .n { background: #0c0f13; color: var(--cool); }
   .courses { border-top: 1px solid var(--ink); }
   .course { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); }
   .course .code { font: 400 14px/1.2 var(--mono); color: var(--muted); }
@@ -82,8 +86,6 @@
   .course .act { display: flex; gap: 10px; align-items: center; }
   .course-group { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 32px 0 12px; border-bottom: 1px solid var(--rule); }
   .course-group:first-child { padding-top: 18px; }
-  .terms { display: flex; gap: 3px; align-items: flex-end; height: 20px; }
-  .terms i { width: 4px; background: var(--cool); border-radius: 1px; opacity: .7; }
   @media (max-width: 640px) {
     .course { grid-template-columns: 1fr; gap: 6px; }
     .course .act { margin-top: 8px; }
@@ -117,8 +119,7 @@
       var fb = FB[c[3]], pill = c[2] ? '<span class="pill ' + (c[2] === 'recent' ? 'cool' : 'accent') + '">' + (c[2] === 'recent' ? 'son dönem' : (c[4] === 'new' ? 'yeni · ' : '') + trm(c[2])) + '</span>' : '';
       var act = '';
       if (fb) {
-        var bars = fb.slice().reverse().map(function (t) { return '<i style="height:' + (6 + 4 * t.imgs.length) + 'px" title="' + trm(t.term) + '"></i>'; }).join('');
-        act = '<span class="terms" aria-hidden="true">' + bars + '</span><button class="chip eval" data-open="' + c[3] + '">Değerlendirmeler <span class="n">' + fb.length + '</span></button>';
+        act = '<button class="chip eval" data-open="' + c[3] + '">Değerlendirmeler <span class="n">' + fb.length + '</span></button>';
       }
       h += '<div class="course"><span class="code">' + c[0] + '</span><span class="name">' + c[1] + pill + '</span><span class="act">' + act + '</span></div>';
     });
