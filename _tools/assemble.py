@@ -9,7 +9,7 @@ SP = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(SP) + '/
 
 L = {
   'en': dict(src='pages', out='', base='', other='tr/', other_label='TR', other_name='Türkçe',
-    navl=['Home', 'Research', 'Publications', 'Teaching', 'People', 'Genealogy', 'Personal'],
+    navl=['Home', 'Research', 'Publications', 'Teaching', 'Students', 'Genealogy', 'Personal'],
     skip='Skip to content', dark='Toggle dark mode', menu='Menu', main_nav='Main',
     brand='BOĞAZİÇİ · EE',
     footer_big='Questions about research, theses, or courses? Write to me.',
