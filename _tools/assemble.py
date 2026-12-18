@@ -7,6 +7,9 @@ import os, re, json
 SITE = 'https://pusane.net/'
 SP = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(SP) + '/'
 
+# refresh citation metrics first, so the cache-busting hash of citations.js is current
+import sys; sys.path.insert(0, SP); import citations; citations.main()
+
 L = {
   'en': dict(src='pages', out='', base='', other='tr/', other_label='TR', other_name='Türkçe',
     navl=['Home', 'Research', 'Publications', 'Teaching', 'Students', 'Genealogy', 'Personal'],

@@ -1,61 +1,55 @@
-/* Publications page: stats, per-year chart, search & filters, grouped list. */
+/* Publications page: citation chart, search & filters, grouped list. */
 (function () {
   const TR = document.documentElement.lang === 'tr';
   const PUBS = (window.PUBS || []).map((p, i) => ({ ...p, i }));
   const KINDS = TR ? { journal: 'Dergi', intl: 'Uluslararası konferans', natl: 'Ulusal konferans' } : { journal: 'Journal', intl: 'International conference', natl: 'National conference' };
   const TOPICS = TR ? { molecular: 'Moleküler hab.', coding: 'Kodlama', wireless: 'Kablosuz', optical: 'Görünür ışık', security: 'Güvenlik', ml: 'Makine öğrenmesi' } : { molecular: 'Molecular comm.', coding: 'Coding', wireless: 'Wireless', optical: 'Visible light', security: 'Security', ml: 'Machine learning' };
-  const COLORS = { journal: 'var(--ink)', intl: 'var(--cool)', natl: 'var(--muted)' };
-  const state = { q: '', kind: null, topic: null, year: null };
+    const state = { q: '', kind: null, topic: null, year: null };
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const count = k => PUBS.filter(p => p.k === k).length;
-  const years = PUBS.map(p => p.y).filter(Boolean);
 
-  // ---- chart -------------------------------------------------------------
-  const svg = $('[data-pub-chart]'), tip = $('[data-pub-tip]'), fig = svg.closest('figure');
-  const Y0 = Math.min(...years), Y1 = Math.max(...years);
-  const byYear = {};
-  for (let y = Y0; y <= Y1; y++) byYear[y] = { journal: 0, intl: 0, natl: 0 };
-  PUBS.forEach(p => { if (p.y) byYear[p.y][p.k]++; });
-  const maxN = Math.max(...Object.values(byYear).map(o => o.journal + o.intl + o.natl));
+  // ---- citations chart (Google Scholar) --------------------------------
+  const C = window.CITES;
+  const svg = $('[data-cite-chart]'), tip = $('[data-cite-tip]'), fig = svg && svg.closest('.cite');
+  const fmt = n => n.toLocaleString(TR ? 'tr-TR' : 'en-US');
+  if (fig && C && C.years) {
+    const GS = C.years, ys = Object.keys(GS).map(Number), Y0 = Math.min(...ys), Y1 = Math.max(...ys);
+    const partial = new Date(C.updated).getFullYear() === Y1 ? Y1 : null;  // the current year is still running
+    const maxN = Math.max(...ys.map(y => GS[y] || 0)), step = maxN > 400 ? 200 : 100;
+    function drawCites() {
+      const W = svg.clientWidth || 800, H = 220, padB = 22, top = 10, n = Y1 - Y0 + 1, bw = W / n, gap = Math.max(2, bw * 0.24);
+      const yv = v => H - padB - v / maxN * (H - padB - top);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      let out = '';
+      for (let g = step; g <= maxN; g += step) out += `<line x1="0" x2="${W}" y1="${yv(g)}" y2="${yv(g)}" stroke="var(--rule-soft)"/><text class="ax" x="0" y="${yv(g) - 4}">${g}</text>`;
+      for (let y = Y0; y <= Y1; y++) {
+        const x = (y - Y0) * bw + gap / 2, v = GS[y] || 0;
+        out += `<g class="bar" data-y="${y}"><rect x="${x - gap / 2}" y="0" width="${bw}" height="${H}" fill="transparent"/>`;
+        if (v) out += `<rect x="${x}" y="${yv(v)}" width="${bw - gap}" height="${H - padB - yv(v)}" rx="1" fill="var(--ink)" fill-opacity="${y === partial ? .3 : .78}"/>`;
+        if ((y - Y0) % (W < 640 ? 4 : 2) === 0 || y === Y1) out += `<text class="ax" x="${x + (bw - gap) / 2}" y="${H - 6}" text-anchor="middle">${W < 640 ? "'" + String(y).slice(2) : y}</text>`;
+        out += '</g>';
+      }
+      svg.innerHTML = out;
+    }
+    svg.addEventListener('mousemove', e => {
+      const g = e.target.closest('.bar'); if (!g) { tip.hidden = true; return; }
+      const y = +g.dataset.y, r = fig.getBoundingClientRect(), b = g.getBoundingClientRect(), bar = g.querySelector('rect + rect');
+      tip.innerHTML = `<b>${y}</b>${y === partial ? (TR ? ' (şu ana kadar)' : ' (so far)') : ''} · ${fmt(GS[y] || 0)} ${TR ? 'atıf' : 'citations'}`;
+      tip.hidden = false; const half = tip.offsetWidth / 2, sr = svg.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(b.left - r.left + b.width / 2, sr.left - r.left + half), sr.right - r.left - half) + 'px';
+      tip.style.top = ((bar ? bar.getBoundingClientRect().top : svg.getBoundingClientRect().top + 120) - r.top - 8) + 'px'; tip.hidden = false;
+    });
+    svg.addEventListener('mouseleave', () => tip.hidden = true);
+    new ResizeObserver(drawCites).observe(svg);
 
-  function drawChart() {
-    const W = svg.clientWidth || 800, H = 220, padB = 22, n = Y1 - Y0 + 1, bw = W / n, gap = Math.max(2, bw * 0.22);
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    let out = '';
-    // grid lines every 5 papers
-    for (let g = 5; g <= maxN; g += 5) {
-      const y = H - padB - g / maxN * (H - padB - 10);
-      out += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--rule-soft)"/><text class="ax" x="0" y="${y - 4}">${g}</text>`;
-    }
-    for (let y = Y0; y <= Y1; y++) {
-      const x = (y - Y0) * bw + gap / 2, o = byYear[y];
-      let base = H - padB;
-      out += `<g class="bar${state.year === y ? ' sel' : ''}" data-y="${y}">`;
-      out += `<rect x="${x - gap / 2}" y="0" width="${bw}" height="${H}" fill="transparent"/>`;
-      ['journal', 'intl', 'natl'].forEach(k => {
-        const h = o[k] / maxN * (H - padB - 10);
-        if (h > 0) { base -= h; out += `<rect x="${x}" y="${base}" width="${bw - gap}" height="${h - .5}" rx="1" fill="${COLORS[k]}" ${k === 'natl' ? 'fill-opacity=".45"' : ''}/>`; }
-      });
-      if ((y - Y0) % (n > 18 && W < 640 ? 5 : 2) === 0 || y === Y1) out += `<text class="ax" x="${x + (bw - gap) / 2}" y="${H - 6}" text-anchor="middle">${W < 640 ? "'" + String(y).slice(2) : y}</text>`;
-      out += '</g>';
-    }
-    svg.innerHTML = out;
-    fig.classList.toggle('has-sel', !!state.year);
-  }
-  svg.addEventListener('click', e => {
-    const g = e.target.closest('.bar'); if (!g) return;
-    const y = +g.dataset.y; state.year = state.year === y ? null : y; update();
-  });
-  svg.addEventListener('mousemove', e => {
-    const g = e.target.closest('.bar'); if (!g) { tip.hidden = true; return; }
-    const y = +g.dataset.y, o = byYear[y], r = fig.getBoundingClientRect(), b = g.getBoundingClientRect();
-    tip.innerHTML = `<b>${y}</b> · ${o.journal + o.intl + o.natl} papers<br>${o.journal} journal · ${o.intl} intl · ${o.natl} natl`;
-    tip.style.left = (b.left - r.left + b.width / 2) + 'px'; tip.style.top = '-6px'; tip.hidden = false;
-  });
-  svg.addEventListener('mouseleave', () => tip.hidden = true);
-  new ResizeObserver(drawChart).observe(svg);
+    const S = C.since || {}, sy = S.year ? (TR ? S.year + ' sonrası' : 'Since ' + S.year) : '';
+    const row = (label, k) => `<tr><th scope="row">${label}</th><td>${fmt(C[k])}</td>${sy ? `<td>${fmt(S[k])}</td>` : ''}</tr>`;
+    $('[data-cite-table]').innerHTML = `<thead><tr><th></th><th>${TR ? 'Tümü' : 'All'}</th>${sy ? `<th>${sy}</th>` : ''}</tr></thead><tbody>` +
+      row(TR ? 'Atıf' : 'Citations', 'cites') + row(TR ? 'h-indeksi' : 'h-index', 'h') + row(TR ? 'i10-indeksi' : 'i10-index', 'i10') + '</tbody>';
+    $('[data-cite-date]').textContent = new Date(C.updated).toLocaleDateString(TR ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  } else if (fig) fig.hidden = true;
 
   // ---- chips -------------------------------------------------------------
   function chips(sel, map, key, counter) {
@@ -84,7 +78,6 @@
   function update() {
     document.querySelectorAll('[data-pub-kinds] .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === state.kind));
     document.querySelectorAll('[data-pub-topics] .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === state.topic));
-    drawChart();
     const q = fold(state.q);
     const list = PUBS.filter(p =>
       (!state.kind || p.k === state.kind) &&
