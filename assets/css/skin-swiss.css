@@ -102,17 +102,3 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .footer-big { font-weight: 500; letter-spacing: -.03em; }
 .footer-base { border-top-color: color-mix(in srgb, var(--paper) 15%, var(--ink)); }
 .footer-base a { color: inherit; }
-
-/* the bits under the menu and the cat that flips them (bit-cat.js); on the footer edge when the menu is collapsed */
-.nav a, .brand span { white-space: nowrap; }
-.site-footer { position: relative; }
-.bits-cv { position: absolute; left: 0; width: 100%; pointer-events: none; }
-.bits-cv.in-menu { bottom: 0; height: 56px; }
-.bits-cv.on-footer { top: -76px; height: 76px; }
-.bits-hit { position: absolute; }
-.bits-hit.in-menu { bottom: 0; height: 24px; }
-.bits-hit.on-footer { top: -36px; height: 36px; }
-.bits-hit button { position: absolute; top: 0; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-@media (min-width: 901px) { .site-header .wrap { height: 78px; padding-bottom: 14px; } }
-@media (min-width: 901px) and (max-width: 1010px) { .brand span { display: none; } }
-@media print { .bits-cv, .bits-hit { display: none; } }
