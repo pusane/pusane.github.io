@@ -102,6 +102,7 @@ FOOT = '''</main>
   </div>
 </footer>
 <script src="{base}assets/js/site.js"></script>
+<script src="{base}assets/js/bit-cat.js"></script>
 {scripts}
 </body>
 </html>
