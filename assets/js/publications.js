@@ -68,10 +68,14 @@
   $('[data-pub-search]').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 120); });
 
   // ---- list --------------------------------------------------------------
+  // mark matches the way the search finds them: "gorcin" also marks "Görçin"
   const highlight = (s, q) => {
-    let h = esc(s);
-    if (q) { const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'); h = h.replace(re, '<mark>$1</mark>'); }
-    return h;
+    s = s.normalize('NFC'); q = fold(q || '');
+    const f = fold(s);
+    if (!q || f.length !== s.length) return esc(s);
+    let h = '', at = 0;
+    for (let i; (i = f.indexOf(q, at)) >= 0; at = i + q.length) h += esc(s.slice(at, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>';
+    return h + esc(s.slice(at));
   };
   const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').toLowerCase();
 
