@@ -95,7 +95,7 @@
     let h = '';
     groups.forEach((ps, y) => {
       const j = ps.filter(p => p.k === 'journal').length;
-      h += `<section class="pub-year"><h3>${y}<small>${TR ? ps.length + ' yayın' : ps.length + ' paper' + (ps.length > 1 ? 's' : '')}${j ? ` · ${j} ${TR ? 'dergi' : 'journal'}` : ''}</small></h3><div>`;
+      h += `<section class="pub-year"><h3${typeof y === 'string' ? ' class="word"' : ''}>${y}<small>${TR ? ps.length + ' yayın' : ps.length + ' paper' + (ps.length > 1 ? 's' : '')}${j ? ` · ${j} ${TR ? 'dergi' : 'journal'}` : ''}</small></h3><div>`;
       ps.forEach(p => {
         const authors = highlight(p.a, state.q).replace(/A\. E\. Pusane/g, '<b>A. E. Pusane</b>');
         const scholar = 'https://scholar.google.com/scholar?q=' + encodeURIComponent('"' + p.t + '"');

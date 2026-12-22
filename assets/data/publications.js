@@ -5,6 +5,7 @@
   Add new papers at the top of their section; order inside the file does not matter, the page sorts by year.
 */
 window.PUBS = [
+  {"k": "journal", "a": "M. Y. Yagan, A. E. Pusane, A. Gorcin, and İ. Hokelek", "t": "Interference modulation: Enabling additional low-rate and power efficient communication for 6G", "v": "IEEE Open Journal of the Communications Society", "y": null, "tp": ["wireless"]},
   {"k": "journal", "a": "M. G. Durmaz, N. Tulluk, R. D. Aksoy, H. B. Yilmaz, B. Yang, A. Wipat, A. E. Pusane, G. Misirli, and T. Tugcu", "t": "BioRxToolbox: A computational framework to streamline genetic circuit design in molecular data communications", "v": "Synthetic Biology, vol. 9, no. 1, Art. no. ysae015, 2024", "y": 2024, "doi": "10.1093/synbio/ysae015", "tp": ["molecular"]},
   {"k": "journal", "a": "A. Kamber, H. B. Yilmaz, A. E. Pusane, and T. Tugcu", "t": "Half-space modeling with reflecting surface in molecular communication", "v": "IEEE Transactions on Molecular, Biological, and Multi-Scale Communications, vol. 10, no. 3, pp. 433-441, September 2024", "y": 2024, "doi": "10.1109/TMBMC.2024.3448353", "tp": ["molecular"]},
   {"k": "journal", "a": "M. Y. Yagan, S. Kesir, İ. Hokelek, A. E. Pusane, and A. Gorcin", "t": "Multi-user directional modulation with reconfigurable holographic surfaces", "v": "EURASIP Journal on Wireless Communications and Networking, vol. 2024, July 2024", "y": 2024, "tp": ["wireless"]},
