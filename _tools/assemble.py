@@ -92,7 +92,7 @@ FOOT = '''</main>
         <h4>{elsewhere}</h4>
         <ul>
           <li><a href="https://scholar.google.com/citations?user=kb9sJBYAAAAJ" rel="noopener">Google Scholar</a></li>
-          <li><a href="{base}assets/cv-pusane.pdf">{cv}</a></li>
+          <li><a href="{base}cv.pdf">{cv}</a></li>
           <li><a href="https://ee.bogazici.edu.tr" rel="noopener">{dept}</a></li>
           <li><a data-email href="#">ali.pusane [at] bogazici.edu.tr</a></li>
         </ul>
