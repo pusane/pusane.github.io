@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=468641da">
+<link rel="stylesheet" href="assets/css/site.css?v=0bb08f2c">
 <link rel="stylesheet" href="assets/css/skin-swiss.css?v=a8321716">
 <script>window.BASE='';try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
@@ -57,8 +57,24 @@
 <section class="section" style="padding-top:0;border-top:0">
   <div class="wrap">
     <div class="courses reveal" data-courses></div>
+    <p class="muted reveal mt-s" style="font-size:14px">Earlier codes are merged into the current courses: EE 313 → EE 214, EE 374 → EE 371. Spring 2020, graded P/F during remote teaching, and terms with few students are not shown.</p>
     <p class="muted mono reveal mt-s" style="font-size:12px">Evaluations are screenshots of the university's anonymous end-of-term surveys.</p>
     <p class="muted reveal mt-m" style="font-size:14.5px">Excellence in Teaching Award, School of Engineering, Boğaziçi University: 2010–2015, 2019, 2021–2025.</p>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <h2 class="reveal">From one course to the next</h2>
+    <p class="lede reveal" style="max-width:60ch;margin-top:12px">Pick the grade you received in the earlier course. Each dot is one of 20 students who had the same grade.</p>
+    <div class="flow-pairs" data-pairs></div>
+    <div class="flow" data-flow>
+      <div class="flow-from"><h4></h4><div></div></div>
+      <div class="flow-to"><h4></h4></div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <p class="flow-say" data-say aria-live="polite"></p>
+    <p class="muted" style="font-size:14px;margin-top:10px">Only students who took both courses with me are counted. The numbers describe the past; they do not decide your grade.</p>
   </div>
 </section>
 
@@ -179,5 +195,7 @@
 <script src="assets/js/site.js?v=9ac33641"></script>
 <script src="assets/data/feedback.js?v=36ec0070"></script>
 <script src="assets/js/equations.js?v=d9d46f2c"></script>
+<script src="assets/data/grades.js?v=c25ea062"></script>
+<script src="assets/js/grades.js?v=67d34f11"></script>
 </body>
 </html>

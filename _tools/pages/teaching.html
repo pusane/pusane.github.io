@@ -1,4 +1,4 @@
-Teaching — Ali Emre Pusane|Courses taught by Ali Emre Pusane at Boğaziçi University and the University of Notre Dame, with unfiltered student evaluations.|teaching|assets/data/feedback.js,assets/js/equations.js
+Teaching — Ali Emre Pusane|Courses taught by Ali Emre Pusane at Boğaziçi University and the University of Notre Dame, with unfiltered student evaluations.|teaching|assets/data/feedback.js,assets/js/equations.js,assets/data/grades.js,assets/js/grades.js
 <section class="page-hero has-bg">
   <div class="hero-bg" data-eqs aria-hidden="true"><canvas></canvas></div>
   <div class="wrap">
@@ -10,8 +10,24 @@ Teaching — Ali Emre Pusane|Courses taught by Ali Emre Pusane at Boğaziçi Uni
 <section class="section" style="padding-top:0;border-top:0">
   <div class="wrap">
     <div class="courses reveal" data-courses></div>
+    <p class="muted reveal mt-s" style="font-size:14px">Earlier codes are merged into the current courses: EE 313 → EE 214, EE 374 → EE 371. Spring 2020, graded P/F during remote teaching, and terms with few students are not shown.</p>
     <p class="muted mono reveal mt-s" style="font-size:12px">Evaluations are screenshots of the university's anonymous end-of-term surveys.</p>
     <p class="muted reveal mt-m" style="font-size:14.5px">Excellence in Teaching Award, School of Engineering, Boğaziçi University: 2010–2015, 2019, 2021–2025.</p>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <h2 class="reveal">From one course to the next</h2>
+    <p class="lede reveal" style="max-width:60ch;margin-top:12px">Pick the grade you received in the earlier course. Each dot is one of 20 students who had the same grade.</p>
+    <div class="flow-pairs" data-pairs></div>
+    <div class="flow" data-flow>
+      <div class="flow-from"><h4></h4><div></div></div>
+      <div class="flow-to"><h4></h4></div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <p class="flow-say" data-say aria-live="polite"></p>
+    <p class="muted" style="font-size:14px;margin-top:10px">Only students who took both courses with me are counted. The numbers describe the past; they do not decide your grade.</p>
   </div>
 </section>
 

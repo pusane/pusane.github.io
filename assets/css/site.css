@@ -357,3 +357,51 @@ a.card h3 { margin-top: 0; padding-right: 28px; }
 .pt-sil .pt-tile img.on { opacity: .5; }
 .pt-layer:not(.pt-sil) .pt-tile { -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 46%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 60% 62% at 50% 46%, #000 45%, transparent 100%); }
 .pt-layer:not(.pt-sil) .pt-tile img.on { opacity: .5; }
+
+/* ---------- teaching: grades (grades.js) ---------- */
+/* grade distribution: a small histogram on each course row that opens a larger one */
+.g-mini { display: inline-flex; align-items: flex-end; gap: 2px; height: 38px; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 8px; background: none; cursor: pointer; }
+.g-mini i { width: 5px; background: var(--ink-2); border-radius: 1px 1px 0 0; opacity: .75; }
+.g-mini:hover, .g-mini[aria-expanded="true"] { border-color: var(--accent); }
+.g-mini:hover i, .g-mini[aria-expanded="true"] i { background: var(--accent); opacity: 1; }
+.g-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.g-panel.open { grid-template-rows: 1fr; border-bottom: 1px solid var(--rule); }
+.g-panel > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility .35s; }
+.g-panel.open > div { visibility: visible; }
+.g-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding: 26px 0 34px; }
+.g-in h4 { font: 500 12px/1.3 var(--mono); color: var(--muted); margin: 0 0 16px; }
+.g-bars { display: flex; align-items: flex-end; gap: 8px; height: 170px; }
+.g-bars > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font: 400 12px/1 var(--mono); color: var(--ink-2); }
+.g-bars i { display: block; margin: 6px 0 9px; background: var(--accent); border-radius: 3px 3px 0 0; transform-origin: bottom; transform: scaleY(0); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.g-panel.open .g-bars i { transform: none; }
+.g-sum { font-size: 14.5px; color: var(--ink-2); margin: 18px 0 0; }
+.g-terms { display: grid; gap: 7px; }
+.g-term { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; font: 400 12px/1 var(--mono); color: var(--ink-2); }
+.g-stack { display: flex; gap: 2px; height: 20px; }
+.g-stack span { display: grid; place-items: center; font-size: 11px; border-radius: 2px; min-width: 0; }
+.b0 { background: var(--accent); color: var(--paper); } .b1 { background: color-mix(in srgb, var(--accent) 38%, var(--paper)); color: var(--ink); } .b2 { background: var(--rule); color: var(--ink); }
+.g-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; font-size: 13px; color: var(--ink-2); }
+.g-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; background: var(--k); }
+@media (max-width: 760px) { .g-in { grid-template-columns: 1fr; gap: 32px; } .g-bars { gap: 5px; } }
+
+/* from one course to the next: twenty dots, one per student in twenty */
+.flow { position: relative; display: grid; grid-template-columns: 150px minmax(60px, 1fr) minmax(0, 1.5fr); margin-top: 30px; }
+.flow canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.flow h4 { font: 500 12px/1.3 var(--mono); color: var(--muted); margin: 0 0 14px; min-height: 16px; }
+.flow-from { display: flex; flex-direction: column; }
+.flow-from > div { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.flow-from button { font: 500 16px/1 var(--mono); padding: 15px 10px; border: 1px solid var(--rule); border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer; }
+.flow-from button:hover { border-color: var(--ink-2); color: var(--ink); }
+.flow-from button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.flow-to { grid-column: 3; }
+.flow-bin { display: grid; grid-template-columns: 64px minmax(0, 1fr) 62px; gap: 12px; align-items: center; height: 68px; border-top: 1px solid var(--rule); font: 500 15px/1 var(--mono); }
+.flow-bin:last-child { border-bottom: 1px solid var(--rule); }
+.flow-bin .lb { position: relative; z-index: 1; padding: 12px 0; background: var(--paper); }
+.flow-bin .slot { height: 44px; } .flow-bin .ct { text-align: right; white-space: nowrap; font-size: 13px; color: var(--muted); }
+.flow-say { font-size: 17px; margin: 22px 0 0; min-height: 1.6em; }
+.flow-pairs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+@media (max-width: 640px) {
+  .flow { grid-template-columns: 1fr; gap: 44px; }
+  .flow-from > div { flex-direction: row; } .flow-from button { flex: 1; font-size: 13px; padding: 13px 2px; }
+  .flow-to { grid-column: 1; } .flow-bin { grid-template-columns: 52px minmax(0, 1fr) 58px; gap: 8px; }
+}

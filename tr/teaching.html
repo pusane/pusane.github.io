@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=468641da">
+<link rel="stylesheet" href="../assets/css/site.css?v=0bb08f2c">
 <link rel="stylesheet" href="../assets/css/skin-swiss.css?v=a8321716">
 <script>window.BASE='../';try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
@@ -57,8 +57,24 @@
 <section class="section" style="padding-top:0;border-top:0">
   <div class="wrap">
     <div class="courses reveal" data-courses></div>
+    <p class="muted reveal mt-s" style="font-size:14px">Eski kodlar yeni derslere eklendi: EE 313 → EE 214, EE 374 → EE 371. Uzaktan eğitim nedeniyle P/F verilen 2020 bahar dönemi ve az öğrencili dönemler gösterilmiyor.</p>
     <p class="muted mono reveal mt-s" style="font-size:12px">Değerlendirmeler, üniversitenin dönem sonunda yaptığı anonim anketlerin ekran görüntüleridir.</p>
     <p class="muted reveal mt-m" style="font-size:14.5px">Boğaziçi Üniversitesi Mühendislik Fakültesi Öğretimde Mükemmellik Ödülü: 2010–2015, 2019, 2021–2025.</p>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <h2 class="reveal">Bir dersten diğerine</h2>
+    <p class="lede reveal" style="max-width:60ch;margin-top:12px">Önceki dersten aldığınız notu seçin. Her nokta, sizinle aynı notu almış 20 öğrenciden birini gösteriyor.</p>
+    <div class="flow-pairs" data-pairs></div>
+    <div class="flow" data-flow>
+      <div class="flow-from"><h4></h4><div></div></div>
+      <div class="flow-to"><h4></h4></div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <p class="flow-say" data-say aria-live="polite"></p>
+    <p class="muted" style="font-size:14px;margin-top:10px">Yalnızca iki dersi de benden alan öğrenciler sayıldı. Sayılar geçmişi gösterir, sizin notunuzu belirlemez.</p>
   </div>
 </section>
 
@@ -180,5 +196,7 @@
 <script src="../assets/js/site.js?v=9ac33641"></script>
 <script src="../assets/data/feedback.js?v=36ec0070"></script>
 <script src="../assets/js/equations.js?v=d9d46f2c"></script>
+<script src="../assets/data/grades.js?v=c25ea062"></script>
+<script src="../assets/js/grades.js?v=67d34f11"></script>
 </body>
 </html>
