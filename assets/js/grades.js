@@ -2,11 +2,11 @@
 // Data: assets/data/grades.js
 document.addEventListener('DOMContentLoaded', function () {
   var TR = document.documentElement.lang === 'tr', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var X = TR ? { show: 'Not dağılımı', all: 'Tüm dönemler, öğrencilerin yüzdesi', terms: 'Dönemlere göre, %', S: 'Bahar', F: 'Güz', k: ['BB ve üstü', 'CB–CC', 'DC ve altı'],
+  var X = TR ? { btn: 'Notlar', show: 'Not dağılımı', all: 'Tüm dönemler, öğrencilerin yüzdesi', terms: 'Dönemlere göre, %', S: 'Bahar', F: 'Güz', k: ['BB ve üstü', 'CB–CC', 'DC ve altı'],
       sum: function (d) { return d.since + "'" + ['dan', 'den', 'den', 'ten', 'ten', 'ten', 'dan', 'den', 'den', 'dan'][d.since % 10] + " bugüne yaklaşık " + d.n + ' öğrenci. Ortanca not ' + d.med + ', BB ve üstü alanların oranı %' + d.bb + '.'; }, pc: function (v) { return '%' + v; },
       from: function (c) { return c + ' notunuz'; }, to: function (c) { return c + ' notu'; }, of: ' / 20',
       say: function (f, r) { var p = 20 - r[1][3]; return f.a + ' notu ' + r[0] + ' olan ' + (p === 20 ? 'öğrencilerin neredeyse tamamı' : 'her 20 öğrenciden yaklaşık ' + p + ' tanesi') + ' ' + f.b + ' dersinden ilk alışında geçti.'; } }
-    : { show: 'Grade distribution', all: 'All terms, % of students', terms: 'By term, %', S: 'Spring', F: 'Fall', k: ['BB or better', 'CB–CC', 'DC or below'],
+    : { btn: 'Grades', show: 'Grade distribution', all: 'All terms, % of students', terms: 'By term, %', S: 'Spring', F: 'Fall', k: ['BB or better', 'CB–CC', 'DC or below'],
       sum: function (d) { return 'About ' + d.n + ' students since ' + d.since + '. Median grade ' + d.med + '; ' + d.bb + '% received BB or better.'; }, pc: function (v) { return v + '%'; },
       from: function (c) { return 'Your ' + c + ' grade'; }, to: function (c) { return c + ' grade'; }, of: ' / 20',
       say: function (f, r) { var p = 20 - r[1][3]; return (p === 20 ? 'Nearly all students with ' + r[0] + ' in ' + f.a : 'Of every 20 students with ' + r[0] + ' in ' + f.a + ', about ' + p) + ' passed ' + f.b + ' the first time.'; } };
@@ -15,8 +15,8 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.course').forEach(function (row, i) {
     var code = row.querySelector('.code').textContent, d = GRADES.dist[code]; if (!d) return;
     var top = Math.max.apply(0, d.pct), b = document.createElement('button'), p = document.createElement('div');
-    b.className = 'g-mini'; b.title = X.show; b.setAttribute('aria-label', code + ', ' + X.show); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'gp' + i);
-    b.innerHTML = d.pct.map(function (v) { return '<i style="height:' + Math.max(8, 100 * v / top) + '%"></i>'; }).join('');
+    b.type = 'button'; b.className = 'chip eval g-btn'; b.title = X.show; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'gp' + i);
+    b.innerHTML = X.btn + ' <span class="g-mini" aria-hidden="true">' + d.pct.map(function (v) { return '<i style="height:' + Math.max(8, 100 * v / top) + '%"></i>'; }).join('') + '</span>';
     row.querySelector('.act').prepend(b);
     p.className = 'g-panel'; p.id = 'gp' + i;
     p.innerHTML = '<div><div class="g-in"><div><h4>' + X.all + '</h4><div class="g-bars">' + d.pct.map(function (v, j) { return '<div>' + X.pc(v) + '<i style="height:' + 128 * v / top + 'px;transition-delay:' + j * 35 + 'ms"></i>' + d.labs[j] + '</div>'; }).join('') + '</div><p class="g-sum">' + X.sum(d) + '</p></div>' +

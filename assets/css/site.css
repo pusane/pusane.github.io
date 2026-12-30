@@ -359,11 +359,11 @@ a.card h3 { margin-top: 0; padding-right: 28px; }
 .pt-layer:not(.pt-sil) .pt-tile img.on { opacity: .5; }
 
 /* ---------- teaching: grades (grades.js) ---------- */
-/* grade distribution: a small histogram on each course row that opens a larger one */
-.g-mini { display: inline-flex; align-items: flex-end; gap: 2px; height: 38px; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 8px; background: none; cursor: pointer; }
-.g-mini i { width: 5px; background: var(--ink-2); border-radius: 1px 1px 0 0; opacity: .75; }
-.g-mini:hover, .g-mini[aria-expanded="true"] { border-color: var(--accent); }
-.g-mini:hover i, .g-mini[aria-expanded="true"] i { background: var(--accent); opacity: 1; }
+/* grade distribution: a Grades box beside Evaluations, with the course's own histogram as its badge */
+.g-mini { display: inline-flex; align-items: flex-end; gap: 2px; width: 46px; height: 24px; }
+.g-mini i { flex: 1; background: var(--cool); border-radius: 1px 1px 0 0; }
+.chip.eval.g-btn[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.chip.eval.g-btn:hover .g-mini i, .chip.eval.g-btn[aria-expanded="true"] .g-mini i { background: currentColor; }
 .g-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
 .g-panel.open { grid-template-rows: 1fr; border-bottom: 1px solid var(--rule); }
 .g-panel > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility .35s; }
