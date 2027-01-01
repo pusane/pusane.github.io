@@ -11,6 +11,19 @@ document.addEventListener('DOMContentLoaded', function () {
       from: function (c) { return 'Your ' + c + ' grade'; }, to: function (c) { return c + ' grade'; }, of: ' / 20',
       say: function (f, r) { var p = 20 - r[1][3]; return (p === 20 ? 'Nearly all students with ' + r[0] + ' in ' + f.a : 'Of every 20 students with ' + r[0] + ' in ' + f.a + ', about ' + p) + ' passed ' + f.b + ' the first time.'; } };
 
+  // ---- totals: a row of figures and students per year
+  (function () {
+    var rep = GRADES.report, box = document.querySelector('[data-report]'), top = Math.max.apply(0, rep.years.map(function (y) { return y[1] + y[2]; }));
+    var num = function (v) { return v.toLocaleString(TR ? 'tr-TR' : 'en-US'); };
+    var L = TR ? [['terms', 'dönem'], ['classes', 'açılan ders'], ['courses', 'farklı ders'], ['enrol', 'ders kaydı'], ['students', 'farklı öğrenci']]
+      : [['terms', 'semesters'], ['classes', 'classes taught'], ['courses', 'different courses'], ['enrol', 'enrolments'], ['students', 'different students']];
+    box.innerHTML = '<dl class="rep-nums">' + L.map(function (l) { return '<div><dt>' + l[1] + '</dt><dd>' + num(rep[l[0]]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="rep-chart"><div class="rep-head"><h4>' + (TR ? 'Yıllara göre ders kaydı' : 'Enrolments by year') + '</h4><div class="g-key"><span style="--k:var(--cool)">' + X.S + '</span><span style="--k:var(--accent)">' + X.F + '</span></div></div><div class="rep-bars">' +
+      rep.years.map(function (y) { var t = y[1] + y[2], tip = y[0] + ': ' + X.S + ' ' + y[1] + ', ' + X.F + ' ' + y[2];
+        return '<div title="' + tip + '"><span class="v">' + t + '</span><i class="f" style="height:' + 110 * y[2] / top + 'px"></i><i class="s" style="height:' + 110 * y[1] / top + 'px"></i><span class="yr">\'' + String(y[0]).slice(2) + '</span></div>'; }).join('') + '</div></div>';
+    document.querySelector('[data-multi]').textContent = num(rep.multi);
+  })();
+
   // ---- grade distributions on the course rows
   document.querySelectorAll('.course').forEach(function (row, i) {
     var code = row.querySelector('.code').textContent, d = GRADES.dist[code]; if (!d) return;

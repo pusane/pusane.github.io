@@ -1,4 +1,4 @@
-"""Grade distributions and course-to-course transitions for the teaching page.
+"""Teaching totals, grade distributions and course-to-course transitions for the teaching page.
 
     python3 _tools/grades.py /path/to/Student_List.xlsx
 
@@ -29,6 +29,7 @@ def load(p):
     return out
 OLD={'EE 313':'EE 214','EE 374':'EE 371'}
 R=[(int(r[1]),r[0],OLD.get(r[2],r[2]),r[3],r[7],r[2]) for r in (x+[None]*(10-len(x)) for x in load(sys.argv[1])['List'][1:])]
+R=list(dict.fromkeys(R))  # the workbook repeats some rows
 G=['AA','BA','BB','CB','CC','DC','DD','F']; V=dict(zip(G,[4,3.5,3,2.5,2,1.5,1,0]))
 def share(cs,tot):  # largest remainder, sums to tot
     n=sum(cs); q=[c*tot/n for c in cs]; f=[int(x) for x in q]
@@ -70,5 +71,9 @@ for a,q in [('EE 271','EE 371'),('EE 214','EE 371'),('EE 371','EE 372'),('EE 271
             raw=[sum(x>=3.5 for x in g),sum(2.5<=x<3.5 for x in g),sum(1<=x<2.5 for x in g),sum(x==0 for x in g)]
             rows.append([s,share(raw,20)])
     F.append(dict(a=a,b=q,n=round(sum(len(use[s]) for s in use),-1),rows=rows))
+per=C.defaultdict(set); [per[r[3]].add(r[2]) for r in R]
+sem=C.Counter((r[0],r[1]) for r in R)
+REP=dict(terms=len(sem),classes=len({(r[0],r[1],r[2]) for r in R}),courses=len({r[2] for r in R}),enrol=len(R),students=len(per),
+  multi=sum(len(v)>1 for v in per.values()),years=[[y,sem[y,'SPRING'],sem[y,'FALL']] for y in range(min(r[0] for r in R),max(r[0] for r in R)+1)])
 out=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'assets/data/grades.js')
-open(out,'w',encoding='utf-8').write('// Written by _tools/grades.py. Rounded totals only; no individual records.\nwindow.GRADES = '+json.dumps(dict(dist=D,flow=F),ensure_ascii=False)+';\n')
+open(out,'w',encoding='utf-8').write('// Written by _tools/grades.py. Rounded totals only; no individual records.\nwindow.GRADES = '+json.dumps(dict(report=REP,dist=D,flow=F),ensure_ascii=False)+';\n')

@@ -405,3 +405,20 @@ a.card h3 { margin-top: 0; padding-right: 28px; }
   .flow-from > div { flex-direction: row; } .flow-from button { flex: 1; font-size: 13px; padding: 13px 2px; }
   .flow-to { grid-column: 1; } .flow-bin { grid-template-columns: 52px minmax(0, 1fr) 58px; gap: 8px; }
 }
+
+/* teaching totals */
+.rep-nums { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.rep-nums > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding: 22px 16px 22px 0; }
+.rep-nums dt { font-size: 14px; color: var(--muted); }
+.rep-nums dd { margin: 0; font: 500 clamp(26px, 3vw, 36px)/1 var(--serif); font-variant-numeric: tabular-nums; }
+.rep-chart { margin-top: 30px; }
+.rep-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.rep-head h4 { font: 500 12px/1.3 var(--mono); color: var(--muted); margin: 0; }
+.rep-bars { display: flex; align-items: flex-end; gap: 6px; height: 156px; }
+.rep-bars > div { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: center; font: 400 11px/1 var(--mono); color: var(--muted); }
+.rep-bars .v { margin-bottom: 6px; color: var(--ink-2); } .rep-bars .yr { margin-top: 8px; }
+.rep-bars i { display: block; } .rep-bars .f { background: var(--accent); border-radius: 2px 2px 0 0; } .rep-bars .s { background: var(--cool); }
+@media (max-width: 760px) {
+  .rep-nums { grid-template-columns: repeat(2, 1fr); } .rep-nums > div { padding: 14px 12px 14px 0; }
+  .rep-bars { gap: 3px; } .rep-bars > div { font-size: 9px; }
+}
